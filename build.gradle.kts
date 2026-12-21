@@ -56,6 +56,8 @@ dependencies {
   shadow(implementation("net.kyori:adventure-platform-mod-shared:7.2.0")!!)
 
   shadow(implementation("com.sparkjava:spark-core:2.9.4")!!)
+  shadow(implementation("org.incendo:cloud-core:2.0.0")!!)
+  shadow(implementation("org.incendo:cloud-annotations:2.1.0")!!)
 
   localRuntime("net.litetex.mcm:dev-auth-neo:1.2.0")
 

@@ -1,0 +1,31 @@
+when:
+  - event: push
+    branch: ["**"]
+    tag: ["**"]
+
+engine: microvm
+image: nixos
+dependencies: [git, openssh]
+clone:
+  skip: true
+
+steps:
+  - name: Mirror to GitHub
+    command: |
+      set -euo pipefail
+      : "${GITHUB_MIRROR_DEPLOY_KEY:?Add GITHUB_MIRROR_DEPLOY_KEY to Tangled pipeline secrets}"
+      : "${TANGLED_REF:?Missing TANGLED_REF}"
+      : "${TANGLED_REPO_URL:?Missing TANGLED_REPO_URL}"
+
+      umask 077
+      tmp=$(mktemp -d)
+      trap 'rm -rf "$tmp"' EXIT
+
+      printf '%s\n' "$GITHUB_MIRROR_DEPLOY_KEY" | tr -d '\r' > "$tmp/key"
+      unset GITHUB_MIRROR_DEPLOY_KEY
+      echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$tmp/known_hosts"
+
+      export GIT_SSH_COMMAND="ssh -F /dev/null -i \"$tmp/key\" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=\"$tmp/known_hosts\""
+
+      git clone --bare --no-single-branch "$TANGLED_REPO_URL" "$tmp/repo.git"
+      git -C "$tmp/repo.git" push git@github.com:LegitiDevs/bot.git "$TANGLED_REF:$TANGLED_REF"
