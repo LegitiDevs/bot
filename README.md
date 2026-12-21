@@ -5,6 +5,8 @@ Fabric mod for world scraping and syncing lobby chat to discord
     <img alt="Get it on Codeberg" src=".github/get-it-on-codeberg.png" height="60">
 </a>
 
+also on [Tangled](https://tangled.org/legitidevs.tngl.sh/bot)
+
 ![GitHub forks badge](https://img.shields.io/github/forks/LegitiDevs/bot) ![Works on my machine badge](https://cdn.jsdelivr.net/gh/nikku/works-on-my-machine@v0.4.0/badge.svg)
 
 ---
