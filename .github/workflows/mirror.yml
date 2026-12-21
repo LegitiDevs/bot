@@ -14,3 +14,27 @@ jobs:
           REMOTE: 'https://codeberg.org/LegitiDevs/bot.git'
           GIT_USERNAME: OmriH
           GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
+          
+  mirror-tangled:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: mirror-tangled-${{ github.ref }}
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: sethcottle/tangled-mirror@v1
+        with:
+          repo: legitidevs.tngl.sh/bot
+          knot: knot.legiti.dev
+          ssh-key: ${{ secrets.TANGLED_SSH_KEY }}
+          known-hosts: ${{ vars.TANGLED_KNOWN_HOSTS }}
+          branches: '*'
+          tags: true
+          skip-ci: true
+          on-divergence: warn
