@@ -32,6 +32,7 @@ jobs:
         with:
           repo: legitidevs.tngl.sh/bot
           knot: knot.legiti.dev
+          port: 2222
           ssh-key: ${{ secrets.TANGLED_SSH_KEY }}
           known-hosts: ${{ vars.TANGLED_KNOWN_HOSTS }}
           branches: '*'
