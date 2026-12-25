@@ -8,14 +8,11 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import net.legitimoose.bot.scraper.Database;
 import net.legitimoose.bot.scraper.Player;
 import net.legitimoose.bot.scraper.Rank;
 import net.legitimoose.bot.util.McUtil;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
 import org.bson.Document;
 import org.jspecify.annotations.NonNull;
 
@@ -132,25 +129,12 @@ public class PlayerEndpoint {
      * @return A map of the player's username, and world uuid
      */
     private @NonNull Map<String, String> getPlayers() {
-        List<Component> glist = new PlayersEndpoint().getListall();
-        Map<String, String> usernames = new HashMap<>();
-        for (Component worldMessage : glist) {
-            String worldString = worldMessage.getString();
-            Matcher matcher = listallPattern.matcher(worldString);
-            if (!matcher.matches()) continue;
-            String world;
-            String worldCommand =
-                    ((ClickEvent.SuggestCommand) worldMessage.getStyle().getClickEvent()).command();
-            if (worldCommand.equals("/lobby")) {
-                world = "lobby";
-            } else world = worldCommand.substring(7);
-            for (String user : matcher.group(2).split(", ", -1)) {
-                int separator = user.indexOf("| ");
-
-                String username = separator >= 0 ? user.substring(separator + 2) : user;
-                usernames.put(username, world);
+        Map<String, String> players = new HashMap<>();
+        new PlayersEndpoint().getListall().forEach((uuid, usernames) -> {
+            for (String username : usernames) {
+                players.put(username, uuid);
             }
-        }
-        return usernames;
+        });
+        return players;
     }
 }

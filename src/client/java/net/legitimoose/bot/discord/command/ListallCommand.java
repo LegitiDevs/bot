@@ -17,7 +17,7 @@ public class ListallCommand extends ListenerAdapter {
             return;
         }
 
-        List<Component> listall = new PlayersEndpoint().getListall();
+        List<Component> listall = new PlayersEndpoint().getListallString();
         List<String> listallString = listall.stream().map(Component::getString).toList();
         event.reply(DiscordUtil.sanitizeString(String.format("```%s```", String.join("\n", listallString))))
                 .queue();
